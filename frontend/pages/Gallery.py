@@ -23,9 +23,9 @@ REQUEST_TIMEOUT = 10
 # so use localhost:8001.
 # VPS -> use the public API URL.
 if API_URL.startswith("http://backend"):
-    IMAGE_BASE_URL = "http://localhost:8001"
+    DISPLAY_API_URL = "http://localhost:8001"
 else:
-    IMAGE_BASE_URL = API_URL
+    DISPLAY_API_URL = API_URL
 
 
 # -----------------------------

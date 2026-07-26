@@ -1,8 +1,16 @@
 import requests
 import os
 
-API_URL = os.getenv("PIXELFORGE_API_URL", "http://backend:8000")
-DISPLAY_API_URL = os.getenv("DISPLAY_API_URL", "http://localhost:8000")
+API_URL = os.getenv(
+    "PIXELFORGE_API_URL",
+    "http://backend:8000",
+)
+
+# URL used by the browser to load images
+if API_URL.startswith("http://backend"):
+    DISPLAY_API_URL = "http://localhost:8001"
+else:
+    DISPLAY_API_URL = API_URL
 
 
 def get_presets():
