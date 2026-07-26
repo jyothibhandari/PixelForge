@@ -1,8 +1,19 @@
 # PixelForge 🎨
 
-**PixelForge** is a moderated, provenance-aware AI creative studio that enables users to generate and edit AI images while enforcing responsible AI practices.
+**PixelForge** is a moderated, provenance-aware AI creative studio that enables users to generate and edit AI images while promoting responsible AI practices.
 
-The application provides AI image generation, image editing (inpainting), prompt moderation, budget management, watermarking, style presets, and monitoring through an intuitive Streamlit interface powered by a FastAPI backend.
+The platform combines a **Streamlit frontend**, **FastAPI backend**, **SQLite database**, **Prometheus monitoring**, and **Grafana dashboards** into a complete AI image generation and management solution.
+
+---
+
+# Live Deployment
+
+| Service | URL |
+|---------|-----|
+| 🎨 Frontend | https://pixelforge.starlightjoy.com/ |
+| ⚙️ Backend API | https://api.starlightjoy.com/ |
+| 📊 Grafana Dashboard | https://grafana.starlightjoy.com/ |
+| 📈 Prometheus | https://prometheus.starlightjoy.com/ |
 
 ---
 
@@ -10,22 +21,22 @@ The application provides AI image generation, image editing (inpainting), prompt
 
 ## 🎨 AI Image Generation
 
-Generate AI images using natural language prompts.
+Generate high-quality AI images using natural language prompts.
 
-Users can specify:
+Users can configure:
 
 - Prompt
 - Negative Prompt
 - Style Preset
 - Brand Identifier
 
-The backend processes the request and generates AI images using the configured image generation model.
+The backend processes the request using the configured AI image generation model.
 
 ---
 
 ## 🛡 Prompt Moderation
 
-Every prompt is validated before image generation.
+Every prompt is automatically moderated before image generation.
 
 ```
 User Prompt
@@ -42,17 +53,17 @@ Allowed  Blocked
 Generate  Return Error
 ```
 
-Unsafe prompts are rejected before reaching the image generation service.
+Unsafe prompts are rejected before reaching the AI model.
 
 ---
 
 ## 🖌 AI Image Editing (Inpainting)
 
-Users can:
+Users can edit existing images by:
 
-- Upload an image
-- Upload a mask
-- Describe the region to edit
+- Uploading an image
+- Uploading a mask
+- Describing the desired changes
 
 Example:
 
@@ -60,7 +71,7 @@ Example:
 Replace the background with a tropical beach.
 ```
 
-Editing pipeline:
+Editing workflow:
 
 ```
 Upload Image
@@ -80,9 +91,9 @@ Storage
 
 ---
 
-## 🏷 Watermarking
+## 🏷 AI Watermarking
 
-Every generated image receives the visible watermark:
+Every generated or edited image automatically includes the visible watermark:
 
 ```
 PixelForge AI
@@ -94,7 +105,7 @@ This provides provenance by clearly identifying AI-generated content.
 
 ## 🎭 Style Presets
 
-PixelForge includes reusable prompt templates such as:
+PixelForge includes reusable AI prompt presets such as:
 
 - Cinematic
 - Product Photography
@@ -110,17 +121,17 @@ Each preset automatically applies:
 
 ## 💰 Budget Management
 
-Each generated image has an estimated generation cost.
+Each image generation has an estimated generation cost.
 
 Example:
 
 | Model | Size | Quality | Estimated Cost |
 |--------|------|----------|----------------|
-| gpt-image-1 | 1024×1024 | Standard | $0.04 |
+| GPT Image 1 | 1024×1024 | Standard | $0.04 |
 
 Each brand has a configurable monthly budget.
 
-When the budget is exceeded, the API returns:
+When the budget limit is exceeded, the API returns:
 
 ```
 HTTP 429 Too Many Requests
@@ -130,79 +141,80 @@ HTTP 429 Too Many Requests
 
 ## 📊 Monitoring
 
-Application metrics are exposed through Prometheus and visualized using Grafana.
+Application metrics are collected using **Prometheus** and visualised in **Grafana**.
 
 Tracked metrics include:
 
 - Total image generations
 - Prompt moderation events
-- Request latency
-- Budget usage
+- API request latency
+- Budget consumption
+- Generation cost
 
 ---
 
-# Project Architecture
+# System Architecture
 
 ```
-                    Streamlit Frontend
-                           │
-                           ▼
-                    FastAPI Backend
-                           │
-      ┌──────────────┬───────────────┐
-      │              │               │
-      ▼              ▼               ▼
- Moderation      Budget Control   Style Presets
-      │
-      ▼
- Image Generation / Editing
-      │
-      ▼
- Watermark Service
-      │
-      ▼
- SQLite Database
-      │
-      ▼
- Prometheus Metrics
-      │
-      ▼
- Grafana Dashboard
+                  Streamlit Frontend
+                         │
+                         ▼
+                   FastAPI Backend
+                         │
+     ┌─────────────┬─────────────┬─────────────┐
+     │             │             │
+     ▼             ▼             ▼
+ Moderation   Budget Control   Style Presets
+                         │
+                         ▼
+              Image Generation / Editing
+                         │
+                         ▼
+                 Watermark Service
+                         │
+                         ▼
+                    SQLite Database
+                         │
+                         ▼
+                 Prometheus Metrics
+                         │
+                         ▼
+                  Grafana Dashboard
 ```
 
 ---
 
 # Technology Stack
 
-## Backend
+### Backend
 
 - FastAPI
 - SQLAlchemy
 - Pydantic
 
-## Frontend
+### Frontend
 
 - Streamlit
 
-## Database
+### Database
 
 - SQLite
 
-## AI Services
+### AI Services
 
-- Image Generation API
-- Moderation API
+- OpenAI Image Generation API
+- OpenAI Moderation API
 
-## Monitoring
+### Monitoring
 
 - Prometheus
 - Grafana
 
-## DevOps
+### DevOps
 
 - Docker
 - Docker Compose
-- GitHub Actions
+- GitHub Actions (Continuous Integration)
 - Hostinger VPS
 
 ---
@@ -214,10 +226,10 @@ PixelForge/
 │
 ├── backend/
 ├── frontend/
-├── tests/
-├── uploads/
 ├── monitoring/
 ├── prometheus/
+├── uploads/
+├── tests/
 ├── .github/
 │   └── workflows/
 ├── docker-compose.yml
@@ -230,37 +242,34 @@ PixelForge/
 
 # Installation
 
-## Clone the Repository
+## Clone the repository
 
 ```bash
-git clone https://github.com/<your-github-username>/PixelForge.git
-
+git clone https://github.com/jyothibhandari/PixelForge.git
 cd PixelForge
 ```
 
 ---
 
-## Create a Virtual Environment
-
-```bash
-python -m venv venv
-```
+## Create a virtual environment
 
 ### Windows
 
 ```bash
+python -m venv venv
 venv\Scripts\activate
 ```
 
 ### macOS / Linux
 
 ```bash
+python3 -m venv venv
 source venv/bin/activate
 ```
 
 ---
 
-## Install Dependencies
+## Install dependencies
 
 ```bash
 pip install -r requirements.txt
@@ -272,66 +281,21 @@ pip install -r requirements.txt
 
 Create a `.env` file in the project root.
 
-Example:
-
 ```env
-OPENAI_API_KEY=your_api_key
+OPENAI_API_KEY=your_openai_api_key
+
 DATABASE_URL=sqlite:///./pixelforge.db
+
 MONTHLY_BUDGET=25
-PIXELFORGE_API_URL=http://backend:8000
+
+DEFAULT_BRAND=PixelForge
 ```
 
 ---
 
-# Running the Application
+# Running Locally
 
-## Start the Backend
-
-```bash
-uvicorn backend.main:app --reload
-```
-
-FastAPI:
-
-```
-http://localhost:8000
-```
-
-API Documentation:
-
-```
-http://localhost:8000/docs
-```
-
----
-
-## Start the Frontend
-
-```bash
-streamlit run frontend/app.py
-```
-
-Application:
-
-```
-http://localhost:8501
-```
-
----
-
-# Running Tests
-
-Run the automated test suite:
-
-```bash
-pytest
-```
-
----
-
-# Docker Deployment
-
-Build and start all services:
+Build and start the application:
 
 ```bash
 docker compose up --build
@@ -345,70 +309,85 @@ docker compose up -d --build
 
 ---
 
-# Available Services
+# Local Services
 
 | Service | URL |
-|----------|-----|
-| FastAPI | http://localhost:8000 |
-| Streamlit | http://localhost:8501 |
-| Prometheus | http://localhost:9090 |
-| Grafana | http://localhost:3000 |
+|---------|-----|
+| Frontend | http://localhost:8502 |
+| Backend API | http://localhost:8001 |
+| API Documentation | http://localhost:8001/docs |
+| Prometheus | http://localhost:9091 |
+| Grafana | http://localhost:3002 |
+
+---
+
+# Running Tests
+
+Execute the automated test suite:
+
+```bash
+pytest
+```
 
 ---
 
 # Monitoring
 
-Prometheus metrics endpoint:
+Metrics endpoint:
 
 ```
-http://localhost:8000/metrics
+http://localhost:8001/metrics
 ```
 
 The monitoring system tracks:
 
 - Image generation requests
 - Prompt moderation events
-- Budget consumption
-- API request latency
+- Budget usage
+- API latency
+- Image generation cost
 
 ---
 
-# CI/CD Pipeline
+# Continuous Integration
 
-The project uses **GitHub Actions** to automate Continuous Integration and Continuous Deployment.
+The project uses **GitHub Actions** to automatically validate every push and pull request.
 
-The pipeline performs the following steps:
+The CI pipeline performs the following tasks:
 
-1. Checks out the latest source code.
-2. Sets up Python 3.14.
-3. Installs project dependencies.
-4. Executes automated tests using Pytest.
-5. Verifies the Docker build.
-6. Connects securely to the Hostinger VPS using SSH.
-7. Updates the application source code.
-8. Rebuilds and restarts Docker containers using Docker Compose.
-9. Removes unused Docker images.
+- Checks out the source code
+- Sets up Python 3.14
+- Installs project dependencies
+- Runs the automated Pytest suite
+- Verifies the Docker build
 
-Every successful push to the **main** branch automatically deploys the latest version of PixelForge to the Hostinger VPS.
+Only changes that successfully pass all checks are considered ready for deployment.
 
 ---
 
-# Deployment
+# Production Deployment
 
 PixelForge is deployed on a **Hostinger VPS** using Docker Compose.
 
-The deployment environment consists of:
+The production environment includes:
 
-- FastAPI Backend
 - Streamlit Frontend
+- FastAPI Backend
 - SQLite Database
 - Prometheus Monitoring
-- Grafana Dashboard
+- Grafana Dashboards
+- Nginx Reverse Proxy
+- HTTPS with Let's Encrypt SSL
 
-GitHub Actions automates deployment by securely connecting to the VPS through SSH and updating the running application.
+Each service is exposed through its own secure subdomain:
+
+- https://pixelforge.starlightjoy.com/
+- https://api.starlightjoy.com/
+- https://grafana.starlightjoy.com/
+- https://prometheus.starlightjoy.com/
 
 ---
 
-# License
+# Author
 
-This project was developed as part of a Capstone Project for academic purposes.
+**Jyothi Bhandari**

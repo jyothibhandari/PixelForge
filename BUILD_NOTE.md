@@ -89,7 +89,7 @@ Example:
 
 | Model | Size | Quality | Estimated Cost |
 |--------|------|----------|----------------|
-| gpt-image-1 | 1024×1024 | Auto | $0.04 |
+| gpt-image-1 | 1024×1024 | Standard | $0.04 |
 
 Monthly spending is tracked for each brand.
 
