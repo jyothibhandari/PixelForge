@@ -25,7 +25,6 @@ def generate_image(data):
     response = requests.post(
         f"{API_URL}/generate/",
         json=data,
-        timeout=30,
     )
 
     print("Status:", response.status_code)

@@ -26,7 +26,8 @@ if st.button("Generate"):
 
     data = {}
 
-    result = generate_image(request)
+    with st.spinner("Generating your AI image... Please don't close this page."):
+        result = generate_image(request)
     # data = result.json()
     # st.write(result.status_code)
     # st.write(result.text)
