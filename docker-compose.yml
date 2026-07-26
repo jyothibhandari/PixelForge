@@ -19,7 +19,6 @@ services:
     restart: unless-stopped
     environment:
       PIXELFORGE_API_URL: http://backend:8000
-      DISPLAY_API_URL: http://localhost:8001
       PIXELFORGE_BRAND_ID: PixelForge
     ports:
       - "8502:8501"
