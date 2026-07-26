@@ -90,7 +90,7 @@ def build_image_url(path: str):
     if path.startswith("http://") or path.startswith("https://"):
         return path
 
-    return f"{IMAGE_BASE_URL}/{path.lstrip('/')}"
+    return f"{DISPLAY_API_URL}/{path.lstrip('/')}"
 
 
 # -----------------------------
@@ -275,5 +275,5 @@ with st.sidebar:
     st.header("System Info")
 
     st.write("API:", API_URL)
-    st.write("Images:", IMAGE_BASE_URL)
+    st.write("Images:", DISPLAY_API_URL)
     st.write("Brand:", selected_brand)
