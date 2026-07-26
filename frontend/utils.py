@@ -6,11 +6,10 @@ API_URL = os.getenv(
     "http://backend:8000",
 )
 
-# URL used by the browser to load images
-if API_URL.startswith("http://backend"):
-    DISPLAY_API_URL = "http://localhost:8001"
-else:
-    DISPLAY_API_URL = API_URL
+DISPLAY_API_URL = os.getenv(
+    "DISPLAY_API_URL",
+    "http://localhost:8001",
+)
 
 
 def get_presets():
